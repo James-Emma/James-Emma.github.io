@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>硕浦</title>
+    <link rel="stylesheet" href="./CSS/table.css">
+    <link rel="stylesheet" href="./CSS/quotation.css">
+    <link rel="stylesheet" href="./CSS/position.css">
+    <link rel = "icon" href = "./Image/logo/计算器.ico">
+    <script src="./JS/base.js"></script>
+    <script src="./JS/mobile.js"></script>
+    <script src="./JS/plate.js"></script>
+    <script src="./JS/desk.js"></script>
+    <script src="./JS/basePhoto.js"></script>
+    <script src="./JS/mobilePhoto.js"></script>
+</head>
+<body>
+    <div id="whole" class="whole">
+        <div id="chengkai"></div>
+    <!-- 报价：quotation -->
+    <div id="quotation">
+        <div >
+            <h3>不锈钢底座报价</h3>
+            <form id="base" class="base" name="base" method="post" action="">
+                <div class="fieId"><!-- 长 -->
+                    <input type="text" name="baseLong" id="baseLong" value="" placeholder="长度">
+                </div>
+                <div class="fieId"><!-- 宽 -->
+                    <input type="text" name="baseWide" id="baseWide" value="" placeholder="宽度">
+                </div>
+                <div class="fieId"><!-- 高 -->
+                    <input type="text" name="baseTall" id="baseTall" value="" placeholder="高度">
+                </div>
+                <div class="fieId"><!-- 层数 -->
+                    <span>层&nbsp;&nbsp;&nbsp;&nbsp;数：</span>
+                    <input type="text" name="baseStorey" id="baseStorey" value="1" placeholder="层数">
+                </div>
+                <div class="fieId"><!-- 规格 -->
+                    <span>规&nbsp;&nbsp;&nbsp;&nbsp;格：</span>
+                    <input type="text" name="spec" id="spec" value="25" placeholder="规格">
+                </div>
+                <div class="fieId"><!-- 厚度 -->
+                    <span>厚度（实厚）：</span>
+                    <input type="text" name="thk" id="thk" value="0.41" placeholder="厚度">
+                </div>
+                <div class="fieId hideBush"><!-- 单价 -->
+                    <span>单&nbsp;&nbsp;&nbsp;&nbsp;价：</span>
+                    <input type="" name="basePrice" id="basePrice" value="7.3"  placeholder="管材成本/米">
+                </div>
+                <div class="fieId hideBush"><!-- 利润 -->
+                    <span>利&nbsp;&nbsp;&nbsp;&nbsp;润：</span>
+                    <input type="" name="baseProfit" id="baseProfit" value="0.7" placeholder="利润">
+                </div>
+
+                <!-- 提交按钮 -->
+                <div>
+                    <!-- jsq('gcb')  -->
+                    
+                    <button class="button" name="quote" type="Button" id="quote" value="报  价" onclick="jsq('gcb')"><a href="javascript:;">报&nbsp;&nbsp;价</a></button>
+                    <button class="button" name="board" type="Button" id="board" value="加钢板" onclick="jsq('gb')"><a href="javascript:;">加钢板</a></button>
+                    <button class="button" name="zhong" type="Button" id="zhong" value="重量" onclick="jsq('gbd')"><a href="javascript:;">重量</a></button>
+                    
+                </div>
+
+                <!-- 输出计算结果 -->
+                <div class="outPut">
+                    <span style="font-weight: bold; font-size: 18px;">报&nbsp;&nbsp;&nbsp;价:</span><input type="text" name="gcb" id="gcb">
+                </div>
+                <div class="outPut">
+                    <span style="font-weight: bold; font-size: 18px;">加钢板:</span><input type="text" name="gb" id="gb" value="">
+                </div>
+                <div class="outPut">
+                    <span style="font-weight: bold; font-size: 18px;">重量:</span><input type="text" name="gbd" id="gbd">
+                </div>
+            </form>
+            <button class="basebtn" onclick="regular()">固定腿生成图片</button>
+            
+        </div>
+
+        <div>
+            <h3>移动底座报价</h3>
+            <form id="MobileBase" class="MobileBase" name="MobileBase" method="post" action="">
+                <div class="fieId"><!-- 长 -->
+                    <input type="text" name="MobileLong" id="MobileLong" value="" placeholder="长度">
+                </div>
+                <div class="fieId"><!-- 宽 -->
+                    <input type="text" name="MobileWide" id="MobileWide" value="" placeholder="宽度">
+                </div>
+                <div class="fieId  hideBush"><!-- 单价 -->
+                    <span>钢&nbsp;&nbsp;&nbsp;&nbsp;管：</span>
+                    <input type="text" name="MobilePrice" id="MobilePrice" value="7.3" placeholder="管材单价/米">
+                </div>
+                <div class="fieId  hideBush"><!-- 轮子单价 -->
+                    <span>轮&nbsp;&nbsp;&nbsp;&nbsp;子：</span>
+                    <input type="text" name="MobileWheel" id="MobileWheel" value="16" placeholder="轮子总价">
+                </div>
+                <div class="fieId  hideBush"><!-- 利润 -->
+                    <span>利&nbsp;&nbsp;&nbsp;&nbsp;润：</span>
+                    <input type="text" name="MobileProfit" id="MobileProfit" value="0.7" placeholder="利润">
+                </div>
+
+                <!-- 提交按钮 -->
+                <div>
+                    <button class="button" id="MobileQuote" name="MobileQuote" type="Button"value="报  价" onclick="jsqL('gcb')"><a href="javascript:;">报&nbsp;&nbsp;价</a></button>
+                </div>
+
+                <!-- 输出计算结果 -->
+                <div class="outPut">
+                    <span style="font-weight: bold; font-size: 18px;">移动底座报价:</span><input type="text" name="gcb" id="gcb">
+                </div>
+            </form>
+            <button class="basebtn" onclick="mobileImg()">铁艺烤漆生成图片</button>
+            
+        </div>
+
+        <div>
+            <h3>接水盘报价</h3>
+            <form id="plate" class="plate" name="plate" method="post" action="">
+                <div class="fieId"><!-- 长 -->
+                    <input type="text" name="plateLong" id="plateLong" value="" placeholder="长度">
+                </div>
+                <div class="fieId"><!-- 宽 -->
+                    <input type="text" name="plateWide" id="plateWide" value="" placeholder="宽度">
+                </div>
+                <div class="fieId"><!-- 高 -->
+                    <input type="text" name="plateTall" id="plateTall" value="" placeholder="高度">
+                </div>
+                <div id="platePriceHide" class="fieId"><!-- 成本 -->
+                    <span>成&nbsp;&nbsp;&nbsp;&nbsp;本：</span>
+                    <input type="text" name="platePrice" id="platePrice" value="150" placeholder="成本">
+                </div>
+                <div class="fieId"><!-- 利润 -->
+                    <span>利&nbsp;&nbsp;&nbsp;&nbsp;润：</span>
+                    <input type="text" name="plateProfit" id="plateProfit" value="0.7" placeholder="利润">
+                </div>
+
+                <!-- 提交按钮 -->
+                <div>
+                    <button class="button" id="plateQuote" name="plateQuote" type="Button"value="报  价" onclick="jsqP('plateOutPut')"><a href="javascript:;">报&nbsp;&nbsp;价</a></button>
+                </div>
+
+                <!-- 输出计算结果 -->
+                <div class="outPut">
+                    <span style="font-weight: bold; font-size: 18px;">接水盘报价:</span><input type="text" name="plateOutPut" id="plateOutPut">
+                </div>
+            </form>
+        </div>
+
+        <div>
+            <h3>组装桌报价</h3>
+            <form id="desk" class="desk" name="desk" method="post" action="">
+                <div class="fieId"><!-- 长 -->
+                    <input type="text" name="deskLong" id="deskLong" value="" placeholder="长度">
+                </div>
+                <div class="fieId"><!-- 宽 -->
+                    <input type="text" name="deskWide" id="deskWide" value="" placeholder="宽度">
+                </div>
+                <div class="fieId"><!-- 高 -->
+                    <input type="text" name="deskTall" id="deskTall" value="" placeholder="高度">
+                </div>
+                <div id="deskPriceHide" class="fieId"><!-- 成本 -->
+                    <span>成&nbsp;&nbsp;&nbsp;&nbsp;本：</span>
+                    <input type="text" name="deskPrice" id="deskPrice" value="6.8" placeholder="成本">
+                </div>
+                <div class="artificialId"><!-- 人工 -->
+                    <span>人&nbsp;&nbsp;&nbsp;&nbsp;工：</span>
+                    <input type="text" name="deskArtificial" id="deskArtificial" value="20" placeholder="人工">
+                </div>
+                <div class="fieId"><!-- 利润 -->
+                    <span>利&nbsp;&nbsp;&nbsp;&nbsp;润：</span>
+                    <input type="text" name="deskProfit" id="deskProfit" value="0.7" placeholder="利润">
+                </div>
+                
+
+                <!-- 提交按钮 -->
+                <div>
+                    <button class="button" id="deskQuote" name="deskQuote" type="Button"value="报  价" onclick="jsqD('deskOutPut')"><a href="javascript:;">报&nbsp;&nbsp;价</a></button>
+                </div>
+
+                <!-- 输出计算结果 -->
+                <div class="outPut">
+                    <span style="font-weight: bold; font-size: 18px;">组装桌报价:</span><input type="text" name="deskOutPut" id="pdeskOutPut">
+                </div>
+                <span>
+                    组装桌子太长可以分开制作，客户收到后组装使用
+                </span>
+            </form>
+        </div>
+        
+    </div>
+
+    <!-- 图片：picture -->
+    <div id="imageContainer" class="img"></div>
+    <!-- 图片：picture -->
+    <div id="mobileImg" class="img"></div>
+
+    <!-- 辅助 -->
+    <div id="support">
+        <!-- 成本表 -->
+        <div id="costTb" class="clearfix">
+            <h1>成本表</h1>
+            <!-- 202材质钢管 -->
+            <table id="base202">
+                <tr>
+                    <th  colspan="4">202材质</th>
+                </tr>
+                <tr>
+                    <th>方管大小</th>
+                    <th>1厚（实0.6mm）</th>
+                    <th>1.5厚（实1mm）</th>
+                    <th>2厚（实1.2mm）</th>
+                </tr>
+                <tr>
+                    <th>15x15</th>
+                    <td>5.9</td>
+                    <td>12.6</td>
+                    <td>14.9</td>
+                </tr>
+                <tr>
+                    <th>20x20</th>
+                    <td>6.8</td>
+                    <td>13.7</td>
+                    <td>16.7</td>
+                </tr>
+                <tr>
+                    <th>25x25</th>
+                    <td>7.3</td>
+                    <td>14.4</td>
+                    <td>18.2</td>
+                </tr>
+                <tr>
+                    <th>30x30</th>
+                    <td>9.8</td>
+                    <td>18.9</td>
+                    <td>22.3</td>
+                </tr>
+                <tr>
+                    <th>35x35</th>
+                    <td>11.7</td>
+                    <td>22.4</td>
+                    <td>26.7</td>
+                </tr>
+                <tr>
+                    <th>38x38</th>
+                    <td>17.5</td>
+                    <td>35.7</td>
+                    <td>39.2</td>
+                </tr>
+                <tr>
+                    <th>40x40</th>
+                    <td>6.8</td>
+                    <td>13.7</td>
+                    <td>16.7</td>
+                </tr>
+                <tr>
+                    <th>50x50</th>
+                    <td>27.2</td>
+                    <td>52.9</td>
+                    <td>61.6</td>
+                </tr>
+            </table>
+
+            <!-- 304材质钢管 -->
+            <table id="base304">
+                <tr>
+                    <th   colspan="4">304材质</th>
+                </tr>
+                <tr>
+                    <th>方管大小</th>
+                    <th>1厚（实0.6mm）</th>
+                    <th>1.5厚</th>
+                    <th>2厚</th>
+                </tr>
+                <tr>
+                    <th>15x15</th>
+                    <td>11.3</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th>20x20</th>
+                    <td>13.6</td>
+                    <td></td>
+                    <td>33.4</td>
+                </tr>
+                <tr>
+                    <th>25x25</th>
+                    <td>14.6</td>
+                    <td>28.8</td>
+                    <td>36.4</td>
+                </tr>
+                <tr>
+                    <th>30x30</th>
+                    <td>19.2</td>
+                    <td>38</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th>35x35</th>
+                    <td>23.4</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th>40x40</th>
+                    <td>35</td>
+                    <td></td>
+                    <td>39.2</td>
+                </tr>
+                <tr>
+                    <th>45x45</th>
+                    <td>38</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th>50x50</th>
+                    <td>54.4</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </table>
+
+            <!-- 轮子 -->
+            <table id="wheel-support">
+                <tr>
+                    <th>轮子大小</th>
+                    <th>价格</th>
+                    <th>高度</th>
+                </tr>
+                <tr>
+                    <th>1.5寸</th>
+                    <td>2.9</td>
+                    <td>60MM</td>
+                </tr>
+                <tr>
+                    <th>2寸</th>
+                    <td>3.9</td>
+                    <td>70MM</td>
+                </tr>
+                <tr>
+                    <th>2.5寸</th>
+                    <td>10</td>
+                    <td>90MM</td>
+                </tr>
+                <tr>
+                    <th>3寸</th>
+                    <td>15.6</td>
+                    <td></td>
+                </tr>
+            </table>
+
+            <div id="logo">
+
+            </div>
+
+            <!-- 角铁 -->
+            <table id="angle-iron">
+                <tr>
+                    <th colspan="2">角铁成本</th>
+                </tr>
+                <tr>
+                    <td>4厘米</td>
+                    <td>12元/米</td>
+                </tr>
+                <tr>
+                    <td>5厘米</td>
+                    <td>15.8元/米</td>
+                </tr>
+                <tr>
+                    <td>6厘米</td>
+                    <td></td>
+                </tr>
+                <tr> <th colspan="2">定做人工20元起</th> </tr>
+            </table>
+
+            <!-- 接水盘 -->
+            <table id="plate-support">
+                <tr>
+                    <th colspan="8">接水盘每平方成本</th>
+                </tr>
+                <tr>
+                    <td colspan="3">201材质</td>
+                    <td colspan="5">304材质</td>
+                </tr>
+                <tr>
+                    <td>0.8厚</td>
+                    <td>1.0厚</td>
+                    <td>1.2厚</td>
+                    <td>0.8厚</td>
+                    <td>1.0厚</td>
+                    <td>1.2厚</td>
+                    <td>2.0厚</td>
+                    <td>3.0厚</td>
+                </tr>
+                <tr>
+                    <td>170</td>
+                    <td>200</td>
+                    <td>230</td>
+
+                    <td>240</td>
+                    <td>285</td>
+                    <td>340</td>
+                    <td>400</td>
+                    <td>600</td>
+                </tr>
+                <tr>
+                    <th colspan="8">镀锌方管每米成本（实厚）</th>
+                </tr>
+                <tr>
+                    <th>方管大小</th>
+                    <th>1.0厚</th>
+                    <th>1.2厚</th>
+                    <th>1.5厚</th>
+                    <th>2.0厚</th>
+                    <th>2.5厚</th>
+                    <th>3.0厚</th>
+                    <th>3.5厚</th>
+                </tr>
+                <tr>
+                    <th>25x25</th>
+                    <td>7.5</td>
+                    <td></td>
+                    <td>14.6</td>
+                    <td>18.4</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th>30x30</th>
+                    <td>10</td>
+                    <td></td>
+                    <td>19.4</td>
+                    <td>22.5</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th>35x35</th>
+                    <td>11.9</td>
+                    <td></td>
+                    <td>22.6</td>
+                    <td>26.9</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th>38x38</th>
+                    <td>17.7</td>
+                    <td></td>
+                    <td>35.9</td>
+                    <td>39.4</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th>48x48</th>
+                    <td>27.4</td>
+                    <td></td>
+                    <td>39.1</td>
+                    <td>61.8</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <tr><td colspan="8">加把手10元一个，加出水阀门20一个</td></tr>
+                <tr><td colspan="8">打孔1个免费，冲孔加30-50元，定做人工最低10元</td></tr>
+            </table>
+
+
+            
+            
+        </div>
+    </div>
+    </div>
+</body>
+</html>

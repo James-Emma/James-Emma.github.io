@@ -1,0 +1,96 @@
+/* 重置样式表 */
+*{
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    
+}
+a{
+    text-decoration: none;
+    color: black;
+}
+
+/* 解决高度塌陷和外边距重叠 */
+.clearfix::before,
+.clearfix::after{
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* 表格 */
+#support{
+    position: relative;
+    top: -520px;
+}
+/* 边框 */
+#costTb{
+    /* border: 3px solid blueviolet; */
+    width: 1310px;
+    height: 100%;
+}
+table
+{
+    border-collapse:collapse;
+}
+table,th, td
+{
+    border: 1px solid blueviolet;
+}
+/* 单元格大小 */
+th,td{
+    width:150px;
+}
+th
+{
+    height:30px;
+}
+
+/* 对齐 */
+td
+{
+    text-align:center;
+    height: 30px;
+}
+
+/* 表格定位 */
+#costTb h1{
+    text-align: center;
+    padding-top: 20px;
+    font-size: 35px;
+    line-height: 35px;
+}
+#base202{
+    position: relative;
+    top: 10px;
+    left: 10px;
+}
+#wheel-support{
+    position: relative;
+    top: -302px;
+    left: 10px;
+}
+#base304{
+    position: relative;
+    top: -301px;
+    left: 614px;
+    
+}
+#angle-iron{
+    position: relative;
+    top: -614px;
+    left: 916px;
+}
+#logo{
+    background-image: url(../Image/backGround/name.png);
+    width: 453px;
+    height: 156px;
+    position: relative;
+    top: -444px;
+    left: 462px;
+} 
+#plate-support{
+    position: relative;
+    top: -615px;
+    left: 10px;
+}
