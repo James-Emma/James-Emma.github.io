@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="./CSS/table.css">
     <link rel="stylesheet" href="./CSS/quotation.css">
     <link rel="stylesheet" href="./CSS/position.css">
-    <link rel = "icon" href = "./Image/logo/计算器.ico">
+    <link rel = "icon" href = "./Image/logo/logo.ico">
     <script src="./JS/base.js"></script>
     <script src="./JS/mobile.js"></script>
     <script src="./JS/plate.js"></script>
@@ -17,7 +17,6 @@
 </head>
 <body>
     <div id="whole" class="whole">
-        <div id="chengkai"></div>
     <!-- 报价：quotation -->
     <div id="quotation">
         <div >
@@ -75,6 +74,7 @@
                 </div>
             </form>
             <button class="basebtn" onclick="regular()">固定腿生成图片</button>
+
             
         </div>
 
@@ -128,7 +128,7 @@
                 </div>
                 <div id="platePriceHide" class="fieId"><!-- 成本 -->
                     <span>成&nbsp;&nbsp;&nbsp;&nbsp;本：</span>
-                    <input type="text" name="platePrice" id="platePrice" value="150" placeholder="成本">
+                    <input type="text" name="platePrice" id="platePrice" value="130" placeholder="成本">
                 </div>
                 <div class="fieId"><!-- 利润 -->
                     <span>利&nbsp;&nbsp;&nbsp;&nbsp;润：</span>
@@ -144,11 +144,12 @@
                 <div class="outPut">
                     <span style="font-weight: bold; font-size: 18px;">接水盘报价:</span><input type="text" name="plateOutPut" id="plateOutPut">
                 </div>
+                
             </form>
         </div>
 
         <div>
-            <h3>组装桌报价</h3>
+            <h3>油水分离器报价</h3>
             <form id="desk" class="desk" name="desk" method="post" action="">
                 <div class="fieId"><!-- 长 -->
                     <input type="text" name="deskLong" id="deskLong" value="" placeholder="长度">
@@ -161,7 +162,7 @@
                 </div>
                 <div id="deskPriceHide" class="fieId"><!-- 成本 -->
                     <span>成&nbsp;&nbsp;&nbsp;&nbsp;本：</span>
-                    <input type="text" name="deskPrice" id="deskPrice" value="6.8" placeholder="成本">
+                    <input type="text" name="deskPrice" id="deskPrice" value="130" placeholder="成本">
                 </div>
                 <div class="artificialId"><!-- 人工 -->
                     <span>人&nbsp;&nbsp;&nbsp;&nbsp;工：</span>
@@ -180,11 +181,9 @@
 
                 <!-- 输出计算结果 -->
                 <div class="outPut">
-                    <span style="font-weight: bold; font-size: 18px;">组装桌报价:</span><input type="text" name="deskOutPut" id="pdeskOutPut">
+                    <span style="font-weight: bold; font-size: 18px;">油水分离器报价:</span><input type="text" name="deskOutPut" id="pdeskOutPut">
                 </div>
-                <span>
-                    组装桌子太长可以分开制作，客户收到后组装使用
-                </span>
+                <span>根据尺寸适当增加人工费用</span>
             </form>
         </div>
         

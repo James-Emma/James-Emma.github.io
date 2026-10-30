@@ -29,11 +29,11 @@ function jsq(fh) {
 
     //利润
     //限制利润在0.75以上
-    if(baseProfit > 0.75){
-        baseProfit = 0.75;
-    }
+    // if(baseProfit > 0.75){
+    //     baseProfit = 0.75;
+    // }
     //钢板成本
-    var steelCB = (((baseLong + 5 ) / 100) * ((baseWide +5 ) / 100)) * 180;
+    var steelCB = (((baseLong + 5 ) / 100) * ((baseWide +5 ) / 100)) * 90;
     var steelLR = steelCB / 0.75;
 
     //计算长度的总数cdsl
@@ -107,6 +107,8 @@ function jsq(fh) {
             wideNum = 8;
             storeyWide = baseWide * (wideNum - 4);
         }
+    }else if(baseLong = null){
+        alert("请输入长度");
     }else{
         alert("长度超过240厘米请与客户沟通分开制作");
     }
@@ -122,9 +124,8 @@ function jsq(fh) {
         ductCB = (longLength + wideLength + highLength) / 100 * basePrice;
     }else if (baseStorey == 2 ){
         cdsl = cdsl - 4;
-        twoCB = baseLong * cdsl / baseProfit;
-        ductCB = (longLength + wideLength + highLength) / 100 * basePrice;
-        ductCB = ductCB + twoCB;
+        twoCB = baseLong * cdsl;
+        ductCB = (longLength + wideLength + highLength + twoCB) / 100 * basePrice;
     }else if(baseStorey > 2 ){
         //计算每层管材长度
         cdsl = cdsl -2 ;
@@ -141,7 +142,7 @@ function jsq(fh) {
     
     personPrice = 20;//人工成本最低价
     for (let i = 1 ; i < baseStorey; i++) {
-        personPrice = personPrice + 20;
+        personPrice = personPrice + 5;
     }
     
     //人工成本
@@ -155,7 +156,6 @@ function jsq(fh) {
         personPrice = personPrice;
     }
 
-    
     //不加钢板总成本
     var sum , long;
     if(tallNum == 4){
